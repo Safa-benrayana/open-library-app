@@ -1,0 +1,28 @@
+<app-head-bar></app-head-bar>
+
+<div class="container">
+  @if (book) {
+
+  <h2>{{ book.title }}</h2>
+
+  @if (book.subtitle) {
+  <h4>{{ book.subtitle }}</h4>
+  }
+
+  <p>
+    <strong>First publish year:</strong>
+    {{ book.first_publish_year || 'N/A' }}
+  </p>
+
+  <div class="desc">
+    <strong>Description:</strong>
+
+    <p>
+      {{ book.description?.value || book.description || 'No description available' }}
+    </p>
+  </div>
+
+  } @else {
+  <p>Chargement...</p>
+  }
+</div>

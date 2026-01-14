@@ -1,0 +1,24 @@
+<div class="sb">
+  <div class="field">
+    <span class="icon">🔎</span>
+    <input
+      type="text"
+      placeholder="Rechercher par titre..."
+      [(ngModel)]="title"
+      (input)="onLiveSearch()"
+    />
+  </div>
+
+  <div class="field small">
+    <span class="icon">📅</span>
+    <input
+      type="text"
+      inputmode="numeric"
+      placeholder="Année (ex: 2012)"
+      [(ngModel)]="yearText"
+      (input)="onLiveSearch()"
+    />
+  </div>
+
+  <button class="btn secondary" (click)="onReset()">Reset</button>
+</div>

@@ -1,0 +1,49 @@
+<app-head-bar></app-head-bar>
+
+<div class="container">
+  <div class="top">
+    <h2 class="title">Catalogue</h2>
+    <p class="subtitle">Tape un titre ou une lettre pour filtrer instantanément.</p>
+  </div>
+
+  <app-search-bar (searchEvent)="onSearch($event)"></app-search-bar>
+
+  @if (isLoading) {
+  <div class="state">
+    <div class="spinner"></div>
+    <p>Chargement des livres...</p>
+  </div>
+  } @else { @if (booksList.length > 0) {
+  <div class="grid">
+    @for (book of booksList; track book.key) {
+    <div class="card" (click)="openDetails(book)">
+      <div class="cover">
+        @if (book.cover_id) {
+        <img [src]="coverUrl(book.cover_id)" alt="cover" />
+        } @else {
+        <div class="no-cover">
+          <span class="no-icon">📘</span>
+          <span>No cover</span>
+        </div>
+        }
+      </div>
+
+      <div class="card-body">
+        <h3 class="book-title">{{ book.title }}</h3>
+
+        @if (book.first_publish_year) {
+        <div class="meta">
+          <span class="pill">📅 {{ book.first_publish_year }}</span>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="state">
+    <span class="state-icon">🧐</span>
+    <p>Aucun résultat.</p>
+  </div>
+  } }
+</div>
